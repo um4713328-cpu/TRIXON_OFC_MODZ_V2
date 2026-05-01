@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIXON OFC MODZ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+            color: #ff0000;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 0, 0.03),
+                rgba(255, 0, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            animation: scanlines 8s linear infinite;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 20px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #cc0000;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ff0000;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 10px;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff0000;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .admin-btn {
+            background: #ff0000;
+            color: #000;
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        .admin-btn:hover {
+            box-shadow: 0 0 20px #ff0000;
+            transform: scale(1.05);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Welcome Page */
+        .welcome-page {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .welcome-title {
+            font-size: 48px;
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #cc0000;
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px #ff0000, 0 0 40px #cc0000;
+            }
+            50% {
+                text-shadow: 0 0 30px #ff0000, 0 0 60px #cc0000, 0 0 80px #ff0000;
+            }
+        }
+
+        .welcome-subtitle {
+            font-size: 24px;
+            color: #cccccc;
+            margin-bottom: 50px;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #000;
+            padding: 15px 40px;
+            font-size: 18px;
+            border: 2px solid #ff0000;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px #ff0000;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px #ff0000;
+            }
+            50% {
+                box-shadow: 0 0 40px #ff0000;
+            }
+        }
+
+        .start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px #ff0000;
+        }
+
+        /* Tools Page */
+        .tools-page {
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            font-size: 36px;
+            color: #ff0000;
+            text-shadow: 0 0 15px #ff0000;
+            margin-bottom: 40px;
+            text-align: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .tool-button {
+            background: linear-gradient(135deg, #1a0000, #330000);
+            border: 2px solid #ff0000;
+            color: #ff0000;
+            padding: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .tool-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .tool-button:hover::before {
+            left: 100%;
+        }
+
+        .tool-button:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px #ff0000;
+            background: linear-gradient(135deg, #330000, #660000);
+        }
+
+        .warning-notice {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            color: #ff0000;
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            margin-top: 30px;
+            animation: slideUp 1s ease-out;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0a0a0a, #1a0000);
+            border: 3px solid #ff0000;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 0 40px #ff0000;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            color: #ff0000;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .modal-text {
+            color: #cccccc;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: 2px solid #ff0000;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #000;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .modal-btn.cancel {
+            background: transparent;
+            color: #ff0000;
+        }
+
+        .modal-btn.cancel:hover {
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #000;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        .admin-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #000;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .admin-close:hover {
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .admin-content {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .admin-section {
+            background: linear-gradient(135deg, #1a0000, #330000);
+            border: 2px solid #ff0000;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .admin-section-title {
+            color: #ff0000;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #ff0000;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 2px solid #ff0000;
+            color: #ff0000;
+            font-family: 'Courier New', monospace;
+            border-radius: 3px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        .admin-btn-submit {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        .admin-btn-submit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .links-list {
+            margin-top: 30px;
+        }
+
+        .link-item {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff0000;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .link-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .link-category {
+            color: #ffaa00;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .link-title {
+            color: #ff0000;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+
+        .link-url {
+            color: #cccccc;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .link-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .link-delete {
+            background: #ff0000;
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .link-delete:hover {
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        .password-change {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .password-change-title {
+            color: #ff0000;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 0, 0.2);
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 32px;
+            }
+
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="container">
+        <div class="logo">⚡ TRIXON OFC MODZ ⚡</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('welcome')">HOME</a></li>
+            <li><a onclick="showPage('tools')">TOOLS</a></li>
+            <li><a onclick="showPage('premium')">PREMIUM</a></li>
+            <li><button class="admin-btn" onclick="openAdminPanel()">ADMIN</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Welcome Page -->
+        <div class="page welcome-page active" id="welcome">
+            <div class="welcome-title">WELCOME TO OUR OFC TOOLZ</div>
+            <div class="welcome-subtitle">Get the best Free Fire tools and premium apps</div>
+            <button class="start-btn" onclick="showPage('tools')">ENTER THE SYSTEM →</button>
+        </div>
+
+        <!-- Tools Page -->
+        <div class="page tools-page" id="tools">
+            <div class="page-title">⚡ AVAILABLE TOOLS ⚡</div>
+            <div class="buttons-grid">
+                <button class="tool-button" onclick="openJoinGate('OLD FF DIRECT LINK')">
+                    🔗 OLD FF DIRECT LINK
+                </button>
+                <button class="tool-button" onclick="openJoinGate('FREE FIRE PANELZ')">
+                    🎮 FREE FIRE PANELZ
+                </button>
+                <button class="tool-button" onclick="openJoinGate('OLD FF TUTO')">
+                    📚 OLD FF TUTO
+                </button>
+                <button class="tool-button" onclick="openJoinGate('HOW TO USE PANEL')">
+                    ❓ HOW TO USE PANEL
+                </button>
+            </div>
+            <div class="warning-notice">
+                ⚠️ DONT USE PANELS ON YOUR MAIN ACC ⚠️
+            </div>
+        </div>
+
+        <!-- Premium Page -->
+        <div class="page tools-page" id="premium">
+            <div class="page-title">💎 PREMIUM APPS BY TRIXON 💎</div>
+            <div class="buttons-grid">
+                <button class="tool-button" onclick="openJoinGate('CAPCUT PREMIUM')">
+                    ✂️ CAPCUT PREMIUM
+                </button>
+                <button class="tool-button" onclick="openJoinGate('YT PREMIUM')">
+                    ▶️ YT PREMIUM
+                </button>
+                <button class="tool-button" onclick="openJoinGate('INSTAGRAM PRO')">
+                    📸 INSTAGRAM PRO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Gate Modal -->
+    <div class="modal" id="joinGateModal">
+        <div class="modal-content">
+            <div class="modal-title">🔐 JOIN TO ACCESS</div>
+            <div class="modal-text">
+                You need to join our WhatsApp channel to access this content.
+            </div>
+            <div class="modal-buttons">
+                <a href="https://whatsapp.com/channel/0029VbBaokmLikg80oDgSp26" target="_blank" class="modal-btn">
+                    ✅ JOIN CHANNEL
+                </a>
+                <button class="modal-btn cancel" onclick="closeJoinGate()">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            ⚡ ADMIN CONTROL PANEL ⚡
+            <button class="admin-close" onclick="closeAdminPanel()">✕ CLOSE</button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Password Change Section -->
+            <div class="password-change">
+                <div class="password-change-title">🔐 CHANGE ADMIN PASSWORD</div>
+                <div class="form-group">
+                    <label>New Password:</label>
+                    <input type="password" id="newPassword" placeholder="Enter new password">
+                </div>
+                <button class="admin-btn-submit" onclick="changePassword()">UPDATE PASSWORD</button>
+            </div>
+
+            <!-- Add New Link Section -->
+            <div class="admin-section">
+                <div class="admin-section-title">➕ ADD NEW LINK</div>
+                <div class="success-message" id="successMessage">✅ Link added successfully!</div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <input type="text" id="linkCategory" placeholder="e.g., OLD FF DIRECT LINK, CAPCUT PREMIUM">
+                </div>
+                <div class="form-group">
+                    <label>Link Title:</label>
+                    <input type="text" id="linkTitle" placeholder="e.g., Free Fire Direct Link v1">
+                </div>
+                <div class="form-group">
+                    <label>MediaFire URL:</label>
+                    <input type="text" id="linkUrl" placeholder="https://www.mediafire.com/...">
+                </div>
+                <button class="admin-btn-submit" onclick="addLink()">ADD LINK</button>
+            </div>
+
+            <!-- Manage Links Section -->
+            <div class="admin-section">
+                <div class="admin-section-title">📋 MANAGE LINKS</div>
+                <div class="links-list" id="linksList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default admin password
+        let adminPassword = 'TRIXON123';
+
+        // Sample data structure
+        let linksData = {
+            'OLD FF DIRECT LINK': [
+                { title: 'Free Fire Direct Link v1', url: 'https://www.mediafire.com/example1' }
+            ],
+            'FREE FIRE PANELZ': [
+                { title: 'Panel v2.0', url: 'https://www.mediafire.com/example2' }
+            ],
+            'OLD FF TUTO': [
+                { title: 'Tutorial Part 1', url: 'https://www.mediafire.com/example3' }
+            ],
+            'HOW TO USE PANEL': [
+                { title: 'Panel Guide', url: 'https://www.mediafire.com/example4' }
+            ],
+            'CAPCUT PREMIUM': [
+                { title: 'CapCut Premium APK', url: 'https://www.mediafire.com/example5' }
+            ],
+            'YT PREMIUM': [
+                { title: 'YouTube Premium APK', url: 'https://www.mediafire.com/example6' }
+            ],
+            'INSTAGRAM PRO': [
+                { title: 'Instagram Pro APK', url: 'https://www.mediafire.com/example7' }
+            ]
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('trixonData');
+            if (saved) {
+                linksData = JSON.parse(saved);
+            }
+            const savedPassword = localStorage.getItem('trixonPassword');
+            if (savedPassword) {
+                adminPassword = savedPassword;
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('trixonData', JSON.stringify(linksData));
+        }
+
+        // Show page
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+        }
+
+        // Open join gate modal
+        function openJoinGate(category) {
+            document.getElementById('joinGateModal').classList.add('active');
+            document.getElementById('joinGateModal').dataset.category = category;
+        }
+
+        // Close join gate modal
+        function closeJoinGate() {
+            document.getElementById('joinGateModal').classList.remove('active');
+        }
+
+        // Open admin panel
+        function openAdminPanel() {
+            const password = prompt('Enter Admin Password:');
+            if (password === adminPassword) {
+                document.getElementById('adminPanel').classList.add('active');
+                updateLinksList();
+            } else {
+                alert('❌ Wrong Password!');
+            }
+        }
+
+        // Close admin panel
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        // Add new link
+        function addLink() {
+            const category = document.getElementById('linkCategory').value.trim();
+            const title = document.getElementById('linkTitle').value.trim();
+            const url = document.getElementById('linkUrl').value.trim();
+
+            if (!category || !title || !url) {
+                alert('❌ Please fill all fields!');
+                return;
+            }
+
+            if (!linksData[category]) {
+                linksData[category] = [];
+            }
+
+            linksData[category].push({ title, url });
+            saveData();
+
+            // Clear form
+            document.getElementById('linkCategory').value = '';
+            document.getElementById('linkTitle').value = '';
+            document.getElementById('linkUrl').value = '';
+
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => successMsg.classList.remove('show'), 3000);
+
+            updateLinksList();
+        }
+
+        // Delete link
+        function deleteLink(category, index) {
+            if (confirm('Delete this link?')) {
+                linksData[category].splice(index, 1);
+                if (linksData[category].length === 0) {
+                    delete linksData[category];
+                }
+                saveData();
+                updateLinksList();
+            }
+        }
+
+        // Update links list display
+        function updateLinksList() {
+            const linksList = document.getElementById('linksList');
+            linksList.innerHTML = '';
+
+            for (const [category, links] of Object.entries(linksData)) {
+                links.forEach((link, index) => {
+                    const linkItem = document.createElement('div');
+                    linkItem.className = 'link-item';
+                    linkItem.innerHTML = `
+                        <div class="link-info">
+                            <div class="link-category">${category}</div>
+                            <div class="link-title">${link.title}</div>
+                            <div class="link-url">${link.url}</div>
+                        </div>
+                        <div class="link-actions">
+                            <button class="link-delete" onclick="deleteLink('${category}', ${index})">DELETE</button>
+                        </div>
+                    `;
+                    linksList.appendChild(linkItem);
+                });
+            }
+        }
+
+        // Change password
+        function changePassword() {
+            const newPassword = document.getElementById('newPassword').value.trim();
+            if (!newPassword) {
+                alert('❌ Please enter a new password!');
+                return;
+            }
+            adminPassword = newPassword;
+            localStorage.setItem('trixonPassword', newPassword);
+            alert('✅ Password changed successfully!');
+            document.getElementById('newPassword').value = '';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('joinGateModal');
+            if (event.target === modal) {
+                closeJoinGate();
+            }
+        }
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>
